@@ -1,4 +1,3 @@
-````markdown
 # Yocto Sandbox
 
 A deterministic, Dockerized Yocto + kas workspace for Linux kernel experimentation, multi-machine builds, and RT/network research — without contaminating your host.
