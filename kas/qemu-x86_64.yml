@@ -1,0 +1,16 @@
+header:
+  version: 20
+
+includes:
+  - common.yml
+
+machine: qemux86-64
+target: sandbox-rtlab-image
+
+# Enforce conventional build directory at repo root
+build_dir: /workdir/build-qemux86-64
+
+local_conf_header:
+  "qemu-x86_64": |
+    # Machine-specific tweaks should remain minimal.
+    # Add only when you have a concrete need (console tweaks, qemu runtime helpers, etc.).

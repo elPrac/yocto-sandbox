@@ -1,0 +1,22 @@
+# Third-party checkouts (must stay untracked)
+sources/
+
+# Build outputs
+build-*/
+tmp/
+cache/
+
+# Shared caches
+downloads/
+sstate/
+
+# Interactive history
+.bash_history
+
+# Editor / OS
+*.swp
+*.swo
+.DS_Store
+.idea/
+.vscode/
+
