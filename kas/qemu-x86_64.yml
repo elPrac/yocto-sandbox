@@ -1,7 +1,7 @@
 header:
   version: 14
   includes:
-    - kas/common.yml
+    - kas/common.yaml
 
 machine: qemux86-64
 distro: poky
