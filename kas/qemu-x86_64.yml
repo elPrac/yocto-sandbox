@@ -1,16 +1,14 @@
 header:
-  version: 20
-
-includes:
-  - common.yml
+  version: 14
+  includes:
+    - kas/common.yml
 
 machine: qemux86-64
-target: sandbox-rtlab-image
+distro: poky
 
-# Enforce conventional build directory at repo root
-build_dir: /workdir/build-qemux86-64
+target:
+  - sandbox-rtlab-image
 
 local_conf_header:
-  "qemu-x86_64": |
-    # Machine-specific tweaks should remain minimal.
-    # Add only when you have a concrete need (console tweaks, qemu runtime helpers, etc.).
+  qemu: |
+    # qemu-x86_64 base tweaks (keep minimal)

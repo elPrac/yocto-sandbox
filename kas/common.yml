@@ -1,0 +1,67 @@
+header:
+  version: 14
+
+build_system: oe
+
+repos:
+  poky:
+    url: https://git.yoctoproject.org/poky
+    # Prefer commit pin for reproducibility. (You can keep the tag as documentation.)
+    tag: yocto-5.0.15
+    commit: 72983ac391008ebceb45edc7a8f0f6d5f4fe715c
+    path: sources/poky
+    layers:
+      meta:
+      meta-poky:
+      meta-yocto-bsp:
+
+  meta-openembedded:
+    url: https://git.openembedded.org/meta-openembedded
+    branch: scarthgap
+    commit: ec0469748be4159fb83fb0fa0148d786484c88cf
+    path: sources/meta-openembedded
+    layers:
+      meta-oe:
+      meta-python:
+      meta-networking:
+
+  # Optional: realtime-focused userspace tools + configs
+  # (repo is the official Yocto Project meta-realtime)
+  meta-realtime:
+    url: git://git.yoctoproject.org/meta-realtime
+    branch: master
+    commit: b81fd517fd2bf0088e3399bf099787dec2467784
+    path: sources/meta-realtime
+    layers:
+      .:
+
+  # In-tree layer
+  meta-sandbox:
+    path: meta-sandbox
+    layers:
+      .:
+
+env:
+  # Shared caches at repo root (host-visible, reusable across lanes)
+  DL_DIR: "/workdir/downloads"
+  SSTATE_DIR: "/workdir/sstate"
+  HISTFILE: "/workdir/.bash_history"
+  HISTSIZE: "50000"
+  HISTFILESIZE: "50000"
+
+bblayers_conf_header:
+  kas: |
+    # bblayers.conf injected by kas (common)
+    # BBLAYERS is generated from repos.*.layers
+
+local_conf_header:
+  kas: |
+    # local.conf injected by kas (common)
+
+    DL_DIR ?= "/workdir/downloads"
+    SSTATE_DIR ?= "/workdir/sstate"
+
+    EXTRA_IMAGE_FEATURES:append = " debug-tweaks"
+
+    # Keep environment pass-through explicit
+    BB_ENV_PASSTHROUGH_ADDITIONS:append = " DL_DIR SSTATE_DIR HISTFILE"

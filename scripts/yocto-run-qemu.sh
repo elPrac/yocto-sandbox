@@ -5,21 +5,34 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # Usage:
 #   ./scripts/yocto-run-qemu.sh [kas-file]
-# Example:
-#   ./scripts/yocto-run-qemu.sh kas/qemu-x86_64.yml
+# Examples:
+#   ./scripts/yocto-run-qemu.sh kas/qemu-x86_64-mainline.yml
+#   ./scripts/yocto-run-qemu.sh kas/qemu-x86_64-rt.yml
 KAS_FILE="${1:-kas/qemu-x86_64.yml}"
 
+# Explicit mapping table (robust; no YAML parsing)
 declare -A KAS_TO_MACHINE=(
   ["kas/qemu-x86_64.yml"]="qemux86-64"
+  ["kas/qemu-x86_64-mainline.yml"]="qemux86-64"
+  ["kas/qemu-x86_64-rt.yml"]="qemux86-64"
+)
+
+declare -A KAS_TO_BUILDDIR=(
+  ["kas/qemu-x86_64.yml"]="build-qemux86-64"
+  ["kas/qemu-x86_64-mainline.yml"]="build-qemux86-64-mainline"
+  ["kas/qemu-x86_64-rt.yml"]="build-qemux86-64-rt"
 )
 
 MACHINE="${KAS_TO_MACHINE[${KAS_FILE}]:-}"
-if [[ -z "${MACHINE}" ]]; then
-  echo "ERROR: Unknown kas file (no MACHINE mapping): ${KAS_FILE}"
+BUILD_DIR_NAME="${KAS_TO_BUILDDIR[${KAS_FILE}]:-}"
+
+if [[ -z "${MACHINE}" || -z "${BUILD_DIR_NAME}" ]]; then
+  echo "ERROR: Unknown kas file mapping: ${KAS_FILE}"
+  echo "Add it to KAS_TO_MACHINE and KAS_TO_BUILDDIR in scripts/yocto-run-qemu.sh"
   exit 1
 fi
 
-BUILD_DIR="${ROOT_DIR}/build-${MACHINE}"
+BUILD_DIR="${ROOT_DIR}/${BUILD_DIR_NAME}"
 DEPLOY_DIR="${BUILD_DIR}/tmp/deploy/images/${MACHINE}"
 
 KERNEL="${DEPLOY_DIR}/bzImage"

@@ -1,0 +1,13 @@
+header:
+  version: 14
+  includes:
+    - kas/qemu-x86_64.yml
+
+local_conf_header:
+  lane: |
+    # RT lane: userspace tooling (meta-realtime)
+    IMAGE_INSTALL:append = " rt-app latencytop"
+
+    # RT lane: attempt to enable PREEMPT_RT via kernel feature (provider-dependent)
+    KERNEL_FEATURES:append = " features/preempt-rt/preempt-rt.scc"
+    PREFERRED_PROVIDER_virtual/kernel = "linux-yocto-rt"
