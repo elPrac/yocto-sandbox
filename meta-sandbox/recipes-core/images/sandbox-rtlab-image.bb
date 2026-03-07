@@ -14,3 +14,16 @@ IMAGE_INSTALL:append = " \
     procps \
     util-linux \
 "
+
+
+# TODO: Add rtla 
+IMAGE_INSTALL:append = " \
+    rt-tests \
+    perf \
+    trace-cmd \
+    util-linux \
+"
+
+# lane
+# RT lane: userspace tooling (meta-realtime)
+IMAGE_INSTALL:append = " rt-app latencytop"
